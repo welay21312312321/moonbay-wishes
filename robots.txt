@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://welay21312312321.github.io/moonbay-wishes/sitemap.xml

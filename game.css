@@ -178,6 +178,9 @@ button:active{scale:.96}
 }
 @media(max-width:359px){.pick{font-size:13px}.row{padding:0 5px;gap:4px}.tools{gap:4px}#album{padding:0 7px}.drawFoot .over{font-size:17px}}
 
+#veil>img{width:clamp(74px,19vmin,140px);aspect-ratio:1;border-radius:50%;background:#152445;box-shadow:0 0 32px #7c9cff44,0 0 0 1px #e6fcff7d;object-fit:cover}
+#veil[role=status]{padding:env(safe-area-inset-top) 18px env(safe-area-inset-bottom);text-align:center;gap:clamp(8px,3.4vh,22px)}
+
 /* Moonlake • nighttime street collection */
 :root{--lime:#dbff68;--gold:#cdaaff;--ivory:#fbfbff;--soft:#e4e0ff;--line:#ccd7ff52;--ink:#0a0922;--serif:var(--sans);--keyboard:0px;--bottom-gap:max(3.1dvh,calc(13px + env(safe-area-inset-bottom)))}
 body{background-color:#0c0825;font-family:var(--sans);font-weight:500}
@@ -588,13 +591,18 @@ dialog .postMark{color:var(--lime);margin-bottom:10px}
 dialog .postStatus:not(:empty){margin:6px auto 0;font-size:14px;color:var(--lime)}
 
 /* Moon Bay keeps the center and the ground free for direct manipulation. */
-body[data-page=bay]{--bayTop:calc(env(safe-area-inset-top) + clamp(15px,3.4vh,40px));--baySafe:calc(env(safe-area-inset-bottom) + clamp(22px,5vh,62px))}
+body[data-page=bay]{
+ --bayTop:calc(env(safe-area-inset-top) + clamp(15px,3.4vh,40px));
+ --baySafe:calc(env(safe-area-inset-bottom) + clamp(32px,5vh,62px));
+ --bayStick:132px;
+ --baySocialTop:calc(var(--bayTop) + 132px);
+}
 body[data-page=bay] #shade{background:linear-gradient(#09082b8f,transparent 27%,transparent 68%,#09092c55 89%,#09082d99)}
 body[data-bay=talk] #shade{background:linear-gradient(#09082b6b,transparent 21%,transparent 42%,#090820cc 76%,#090820f5)}
 body[data-page=bay] :is(#album,#settings){display:none}
 body[data-page=bay] #region{display:block;max-width:none;font-size:14px}
 .bayUI{position:absolute;inset:0}
-.bayUI button{white-space:nowrap}
+.bayUI button{white-space:nowrap;touch-action:manipulation}
 .baySkin,.bayChip,.bayExit,.bayRadar,.bayLabel,.bayRadar span,.bayList button,.bayTalk{background:linear-gradient(125deg,#242142e6,#161432da);border:1px solid #f2edff47;box-shadow:0 4px 15px #0a072829,inset 0 1px #fefaff16}
 .baySkin,.bayExit,.bayMenu,.bayRadar,.bayKeys,#bayPrompt{position:absolute;z-index:2}
 .baySkin,.bayChip,.bayExit,.bayMenu,.bayList button{display:flex;align-items:center}
@@ -622,8 +630,10 @@ body[data-page=bay] #region{display:block;max-width:none;font-size:14px}
 .bayLabel:after{content:'';position:absolute;top:100%;left:50%;width:0;height:0;margin-left:-6px;border:6px solid transparent;border-top-color:#221f40}
 body[data-bay=map] .bayLabel{padding:7px 11px;font-size:13px}
 body[data-bay=map] .bayLabel small{display:none}
-body[data-page=bay] #wheel{bottom:var(--baySafe);left:var(--gutter);background:radial-gradient(circle,#1616376b,#12112d94);border:1px solid #f0f3ff90;box-shadow:inset 0 0 17px #cacefc4d,0 6px 30px #15182e4d}
+body[data-page=bay] #wheel{width:var(--bayStick);height:var(--bayStick);bottom:var(--baySafe);left:var(--gutter);background:radial-gradient(circle,#1616376b,#12112d94);border:1px solid #f0f3ff90;box-shadow:inset 0 0 17px #cacefc4d,0 6px 30px #15182e4d}
 body[data-page=bay] #wheel b{border:1px solid #f2eeffbf;background:radial-gradient(ellipse at 30% 20%,#fff,#ccbcf7a8 76%);box-shadow:0 3px 12px #0003}
+body[data-page=bay] #wheel:active{border-color:#deff9b;box-shadow:inset 0 0 24px #dbff6833}
+body[data-page=bay] #wheel:active b{background:radial-gradient(ellipse at 30% 20%,#fff,#dbff68bd 76%)}
 #bayPrompt{right:var(--gutter);bottom:var(--baySafe)}
 #bayPrompt .pill{min-height:50px;min-width:150px;font-size:16px}
 .bayKeys{left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);color:white;font-size:13px;letter-spacing:.05em;white-space:nowrap;text-shadow:0 2px 5px #070519}
@@ -645,36 +655,76 @@ body[data-page=bay] #wheel b{border:1px solid #f2eeffbf;background:radial-gradie
 @media(hover:hover){
  .bayChip:hover,.bayList button:hover,.bayExit:hover,.bayRadar:hover,.baySkin:hover,.bayLabel:hover,.bayTalk .idea:hover{border-color:var(--lime);box-shadow:0 0 20px #ddeeff36}
 }
-@media(max-width:680px){
+@media(max-width:680px),(max-height:620px){
+ body[data-page=bay]{
+  --gutter:max(clamp(10px,3.8vw,19px),calc(6px + env(safe-area-inset-left)),calc(6px + env(safe-area-inset-right)));
+  --bayTop:calc(env(safe-area-inset-top) + clamp(8px,1.8dvh,18px));
+  --baySafe:calc(env(safe-area-inset-bottom) + clamp(31px,4.4dvh,40px));
+  --bayStick:clamp(88px,25vw,104px);
+  --baySocialTop:calc(var(--bayTop) + 102px);
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
+ }
+ body[data-page=bay] header{top:var(--bayTop)}
+ body[data-page=bay] #audio{width:44px;height:44px}
  body[data-page=bay] #region{font-size:11px;letter-spacing:.02em;padding-left:9px;margin-left:2px}
- .bayExit{height:38px;right:calc(var(--gutter) + 46px)}
+ .bayExit{right:calc(var(--gutter) + 51px)}
  .baySkin,.bayMenu{top:calc(var(--bayTop) + 51px)}
- .baySkin{gap:6px;padding:3px 9px 3px 3px}.baySkin strong{font-size:13px}.baySkin small{font-size:10px}
+ .baySkin{gap:6px;padding:3px 9px 3px 3px;min-height:44px}.baySkin strong{font-size:13px}.baySkin small{font-size:11px}
  .baySkin img{width:35px;height:35px}
- .bayMenu{gap:4px}.bayChip,.bayExit{font-size:12px;gap:4px;height:38px;padding:0 10px}
+ .bayMenu{gap:5px}.bayChip,.bayExit{font-size:12px;gap:4px;height:44px;padding:0 10px}
  .bayChip svg{width:14px}
- .bayRadar{top:calc(var(--bayTop) + 101px);transform:scale(.78);transform-origin:top right}
- .bayLabel{padding:5px 10px;font-size:13px}
- body[data-bay=map] .bayLabel{font-size:12px;padding:6px 7px}
+ .bayRadar{top:var(--baySocialTop);transform:scale(.81);transform-origin:top right}
+ .bayLabel{padding:5px 10px;font-size:13px;min-height:44px}
+ body[data-bay=map] .bayLabel{font-size:12px;padding:5px 2px;min-width:44px}
+ body[data-bay=map] .bayLabel.seen b{color:var(--accent)}
+ body[data-bay=map] .bayLabel.seen b:before{content:none}
+ body[data-bay=map] :is(.baySkin,.bayMenu){display:none}
+ body[data-bay=map] #bayPrompt .pill{min-width:0}
+ .bayKeys{bottom:calc(7px + env(safe-area-inset-bottom));line-height:16px}
  .bayKeys span{display:none}.bayKeys small{display:block;font-size:12px}
- body[data-page=bay] #wheel{width:96px;height:96px}body[data-page=bay] #wheel b{width:40px;height:40px}
- #bayPrompt .pill{padding:8px 14px;min-width:128px;font-size:14px;min-height:46px}
+ body[data-page=bay] #wheel b{width:43%;height:43%}
+ #bayPrompt .pill{padding:8px 14px;min-width:128px;font-size:14px;min-height:46px;letter-spacing:.01em}
+ #bayPrompt .pill svg{width:18px;height:18px}
  .bayTalk{padding:13px 14px 5px;border-radius:20px}
  .bayTalk small,.bayTalk div{font-size:12px}
  .bayTalk b{font-size:16px}
- .bayTalk nav{gap:6px}.bayTalk nav button{font-size:13px;padding:8px 10px}
+ .bayTalk nav{gap:6px}.bayTalk nav button,.bayTalk>.link{min-height:44px;font-size:13px;padding:8px 10px}
  .bayList button{padding:5px;gap:6px;font-size:14px}
  .bayList img{width:35px;height:35px}
  .bayList small{font-size:11px}
 }
 @media(max-width:380px){.bayChip svg,.bayList em,.baySkin img{display:none}.baySkin{padding:4px 10px}.bayList{gap:4px}.bayList button{font-size:13px}.bayList img{width:29px;height:29px}}
+@media(max-width:365px){
+ body[data-page=bay] .mark{gap:5px}
+ body[data-page=bay] #region{max-width:63px;padding-left:5px;margin-left:0}
+ #bayPrompt .pill{font-size:13px;gap:5px;padding-inline:10px}
+}
+/* A compact compass leaves a full row for social controls on short screens. */
+@media(max-width:680px) and (max-height:740px){
+ .bayRadar{width:46px;height:44px;transform:none;border-radius:24px;background:#181637eb}
+ .bayRadar :is(i,em){display:none}
+ .bayRadar span{position:static;transform:none;padding:0;background:none;border:0;box-shadow:none}
+}
 @media(max-height:525px){
- body[data-page=bay]{--bayTop:calc(8px + env(safe-area-inset-top));--baySafe:calc(13px + env(safe-area-inset-bottom))}
- .bayMenu,.baySkin{top:calc(var(--bayTop) + 50px)}.bayRadar{top:calc(var(--bayTop) + 100px);transform:scale(.72);transform-origin:top right}
- body[data-page=bay] #wheel{width:86px;height:86px}body[data-page=bay] #wheel b{width:38px;height:38px}
- .bayTalk{width:min(94vw,740px);padding:8px 12px 3px;max-height:54dvh}
- .bayTalk p{font-size:14px;line-height:1.4;margin:4px 0 7px}.bayTalk nav button,.bayTalk>.link{font-size:13px;min-height:30px;padding:4px 10px}.bayTalk>.link{margin:0 auto}
+ body[data-page=bay]{--bayTop:calc(6px + env(safe-area-inset-top));--baySafe:calc(10px + env(safe-area-inset-bottom));--bayStick:clamp(78px,23dvh,96px)}
+ .bayTalk{width:min(calc(100vw - var(--gutter)*2),740px);padding:8px 12px 3px;max-height:60dvh;overscroll-behavior:contain}
+ .bayTalk p{font-size:14px;line-height:1.4;margin:4px 0 7px}.bayTalk nav button,.bayTalk>.link{padding:4px 10px}.bayTalk>.link{margin:0 auto}
  .bayKeys{display:none}
+}
+@media(max-height:525px) and (min-width:470px){
+ body[data-page=bay]{--baySocialTop:calc(var(--bayTop) + 51px)}
+ .baySkin{top:var(--bayTop);left:calc(var(--gutter) + 160px);padding-inline:10px}
+ .baySkin img{display:none}
+ .bayRadar{top:calc(var(--bayTop) + 102px)}
+}
+@media(max-height:525px) and (min-width:470px) and (max-width:560px){
+ .baySkin{left:calc(var(--gutter) + 150px)}
+ .bayMenu .bayChip svg{display:none}
+ .bayMenu .bayChip{padding-inline:6px}
+}
+/* At the shallowest landscape angle the two far corners project together. */
+@media(max-height:310px){
+ body[data-bay=map] :is(#neighbor6,#neighbor8){top:-6px}
 }
 
 /* The doorway remains usable while the old street conversation is open. */
@@ -691,7 +741,7 @@ body[data-venue] #region{display:block;max-width:48vw;font-size:clamp(11px,1.5vw
 .bayDuo span+span{color:#ffe8a8}
 body[data-venue] .oraNav{flex-wrap:wrap;gap:0 14px}
 body[data-venue] .oraNav .link{font-size:clamp(12px,1.64dvh,14px);padding-inline:1px;white-space:nowrap}
-@media(max-height:620px){.bayDuo{display:none}.bayTalk .bayDoor .main{min-height:36px;padding:6px}}
+@media(max-height:620px){.bayDuo{display:none}.bayTalk .bayDoor .main{padding:6px}}
 @media(max-width:365px){body[data-venue] .oraNav{column-gap:7px}body[data-venue] .oraNav svg{display:none}}
 .bayLabel[data-role=dream]{--door:#d4b6ff}
 .bayLabel[data-role=lot]{--door:#ffd29a}
@@ -710,9 +760,9 @@ body[data-venue] .oraNav .link{font-size:clamp(12px,1.64dvh,14px);padding-inline
 
 /* First walk. Use the prompt's footprint beside the joystick, leaving the
    centre of the canvas and the shared prayer banner above it unobstructed. */
-#bayPrompt:has(.bayIntro)~.bayKeys{display:none}
+#bayPrompt.guiding~.bayKeys{display:none}
 .bayIntro{
- width:min(236px,calc(100vw - var(--gutter)*2 - 106px));
+ width:min(236px,calc(100vw - var(--gutter)*2 - var(--bayStick) - 8px));
  padding:10px 11px 7px;border-radius:21px;text-align:left;
  color:#eaf4ff;background:linear-gradient(128deg,#28274bf2,#111431ed);
  border:1px solid #b6d5ff82;box-shadow:0 4px 19px #06082257,inset 0 1px #fff2;
@@ -720,26 +770,60 @@ body[data-venue] .oraNav .link{font-size:clamp(12px,1.64dvh,14px);padding-inline
 .bayIntro p{padding-left:4px;font:500 14px/1.46 var(--sans);letter-spacing:0}
 .bayIntro div,.bayTry{display:flex;align-items:center;justify-content:center;gap:5px}
 .bayIntro div{margin-top:7px}
-.bayIntro button{min-height:42px;font-size:14px;letter-spacing:0;border-radius:22px}
+.bayIntro button{min-height:44px;font-size:14px;letter-spacing:0;border-radius:22px}
 .bayTry{flex:1;font-weight:700;color:#18213a;background:linear-gradient(102deg,#e8ffa7,var(--lime));box-shadow:0 2px 11px #dcff6550}
 .bayTry svg{width:18px;height:18px}
 .baySkip{min-width:48px;color:#e8e6ff}
 @media(max-width:680px),(max-height:620px){
- .bayIntro{padding:8px 8px 5px;width:min(204px,calc(100vw - var(--gutter)*2 - 106px));border-radius:18px}
+ .bayIntro{padding:8px 8px 5px;max-width:204px;border-radius:18px}
  .bayIntro p{font-size:12px;line-height:1.5}
  .bayIntro div{margin-top:4px}
- .bayIntro button{min-height:40px;font-size:13px}
+ .bayIntro button{font-size:13px}
  .baySkip{min-width:44px}
 }
 @media(max-height:525px) and (min-width:480px){
- .bayIntro{display:flex;align-items:center;gap:10px;padding:6px 8px;width:332px}
+ .bayIntro{display:flex;align-items:center;gap:10px;padding:6px 8px;width:326px;max-width:none}
  .bayIntro div{margin:0;flex:1}
  .bayTry svg{width:15px;height:15px}
 }
-@media(max-height:480px) and (max-width:479px){
- body:has(#baySocial .respond) .bayIntro{display:none}
-}
 @media(max-width:335px){.bayTry svg{display:none}}
+
+/* The name is always visible. Compact translations keep the shop type on a
+   second line, with the full destination on the accessible label and map. */
+@media(max-width:680px),(max-height:620px){
+ .bayUI:is(:lang(en),:lang(ja)) .bayLabel small span{display:none}
+ .bayUI:lang(en) .bayLabel{min-width:72px}
+ body[data-bay=map] .bayUI:is(:lang(en),:lang(ja)) .bayLabel{min-width:44px;font-size:11px;padding-inline:1px}
+ .bayUI:is(:lang(en),:lang(ja)) .baySkin small{white-space:nowrap;overflow:hidden;max-width:95px;text-overflow:ellipsis}
+ .bayUI:lang(en) .bayChip{padding-inline:7px}
+ .bayUI:lang(en) .bayIntro p{font-size:12px}
+ .bayUI:lang(ja) .bayIntro p{font-size:11px}
+ .bayUI:lang(ja) .baySkip{min-width:51px;font-size:12px}
+ .bayUI:lang(en) #bayPrompt .pill{letter-spacing:0;padding-inline:10px;gap:5px}
+ .bayTalk:lang(en) .bayDoor .main{white-space:normal}
+ .bayDirectory:is(:lang(en),:lang(ja)) .bdFilters svg{display:none}
+ .bayDirectory:is(:lang(en),:lang(ja)) .bdFilters button{font-size:12px;min-height:44px}
+}
+@media(max-width:410px){
+ .bayUI:is(:lang(en),:lang(ja)) .bayChip svg{display:none}
+ .bayUI:lang(en) .bayChip{padding-inline:6px}
+}
+@media(max-width:350px){
+ .bayUI:lang(en) .bayChip{font-size:11px}
+ .bayUI:lang(en) #bayPrompt .pill svg{display:none}
+ .baySkin small{font-size:10px}
+}
+@media(max-height:525px) and (min-width:470px){
+ body[data-page=bay] .mark{gap:5px}
+ body[data-page=bay] #region{padding-left:6px;letter-spacing:0}
+ .bayUI:is(:lang(en),:lang(ja)) .baySkin{left:calc(var(--gutter) + 170px)}
+}
+@media(max-height:525px) and (min-width:470px) and (max-width:600px){
+ body[data-page=bay] #sigil{display:none}
+ .bayUI:is(:lang(en),:lang(ja)) .baySkin{left:calc(var(--gutter) + 145px)}
+ .bayUI:lang(en) .bayChip svg{display:none}
+ .bayUI:lang(en) .bayLabel{min-width:62px;font-size:12px}
+}
 
 /* Moonlake • lunar draw and the activity dock */
 .moonHub,.moonPanel{width:min(94vw,680px);text-shadow:0 2px 12px #03001d,0 2px 3px #070320ab}
@@ -1100,7 +1184,7 @@ dialog:has(>.bayDirectory) h2{flex:none;padding:0 34px 4px 0;text-align:left;let
 }
 
 #baySocial,#bayCrew,#bayReconnect{font-family:var(--sans);color:#f9f7ff;letter-spacing:.02em}
-#baySocial,#bayReconnect{position:fixed;top:calc(var(--bayTop) + 132px);left:var(--gutter);z-index:3}
+#baySocial,#bayReconnect{position:fixed;top:var(--baySocialTop);left:var(--gutter);z-index:3}
 #baySocial{pointer-events:none}
 #baySocial:not([hidden]){display:grid;grid-template-columns:auto auto;gap:7px}
 #baySocial button,#bayCrew .prayer,#bayCrew .crewActions button,#bayReconnect{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:40px;border:1px solid #b4b3fa66;border-radius:27px;padding:7px 13px;background:linear-gradient(120deg,#282446ee,#141331e0);pointer-events:auto;font-weight:600;font-size:14px;box-shadow:0 4px 14px #0b082733;white-space:nowrap;touch-action:manipulation}
@@ -1117,6 +1201,7 @@ dialog:has(>.bayDirectory) h2{flex:none;padding:0 34px 4px 0;text-align:left;let
 #baySocial .respond:disabled{color:white;background:#181538eb;opacity:1}
 #bayCrew{margin:auto;width:min(410px,92vw);padding:26px 20px 18px;text-align:center;background:radial-gradient(ellipse at 28% 0,#454079,#1e1c40 60%,#141333);border:1px solid #f4ddff66}
 #bayCrew h2{font-size:20px;color:#fff1c6;padding-bottom:12px}
+#bayCrew:lang(en) h2,#bayCrew:lang(ja) h2{letter-spacing:.02em;text-indent:0}
 #bayCrew p{font-size:13px;line-height:1.55;margin:12px auto;color:#d9d5ee}
 #bayCrew .buddy{width:100%;display:flex;align-items:center;gap:11px;border-radius:18px;padding:5px 12px;margin-bottom:5px;background:#eeeaff0a;font-size:15px}
 #bayCrew .buddy span{margin-left:auto;font-size:12px;color:#ffe0ae}
@@ -1126,28 +1211,114 @@ dialog:has(>.bayDirectory) h2{flex:none;padding:0 34px 4px 0;text-align:left;let
 #bayCrew .crewActions{display:flex;gap:8px;flex-wrap:wrap}
 #bayCrew .crewActions button{flex:1 1 40%;min-height:44px}
 #bayCrew .prayer{width:100%;margin-top:12px;min-height:46px}
-#bayCrew .plain{margin-top:14px;font-size:14px;color:#ddd6ff}
-@media(max-width:680px),(max-height:620px){
- #baySocial,#bayReconnect{top:calc(var(--bayTop) + 101px)}
- #baySocial:not([hidden]){gap:5px}
- #baySocial button,#bayReconnect{padding:6px 10px;font-size:12px;min-height:38px}
- #baySocial .respond{bottom:calc(var(--baySafe) + 111px);font-size:13px}
+#bayCrew .plain{margin-top:5px;min-height:44px;padding-inline:14px;font-size:14px;color:#ddd6ff}
+#bayCrew .close{width:44px;height:44px;top:12px;right:11px}
+#bayCrew .prayer svg{flex-shrink:0}
+body[data-page=bay] #moonPing{
+ top:auto;bottom:calc(var(--baySafe) + var(--bayStick) + 9px);
+ left:var(--gutter);min-height:44px;z-index:2;
 }
-@media(min-width:681px) and (min-height:526px) and (max-height:620px){#baySocial,#bayReconnect{top:calc(var(--bayTop) + 128px)}}
-@media(min-width:681px) and (max-height:525px){#baySocial,#bayReconnect{top:calc(var(--bayTop) + 115px)}}
-@media(max-width:345px){#baySocial button{padding-inline:7px;gap:3px}}
-@media(max-height:480px){#baySocial .pair{display:none}#baySocial .respond{bottom:calc(var(--baySafe) + 61px)}}
+@media(max-width:680px),(max-height:620px){
+ #baySocial:not([hidden]){gap:6px}
+ #baySocial button,#bayReconnect{padding:6px 10px;font-size:12px;min-height:44px;min-width:44px;gap:4px}
+ #baySocial .respond{
+   left:auto;right:var(--gutter);transform:none;bottom:calc(var(--baySafe) + 108px);
+   max-width:calc(100vw - 2 * var(--gutter));font-size:13px;line-height:1.3;
+   padding:5px 12px;font-variant-numeric:tabular-nums;white-space:normal;
+ }
+ #bayCrew{max-height:min(90dvh,calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px));padding:21px 14px 14px}
+ #bayCrew .close{top:9px;right:7px}
+ #bayCrew h2{font-size:18px;padding-bottom:16px}
+ #bayCrew .buddy{padding:4px 8px;gap:7px}
+ #bayCrew .crewActions button{padding-inline:7px}
+ body[data-bay=map] #baySocial>:not(.respond),body[data-bay=map] #bayReconnect{display:none}
+ body[data-bay=map] #baySocial .respond{
+   bottom:var(--baySafe);left:var(--gutter);right:auto;width:calc(100vw - 2 * var(--gutter) - 134px);max-width:236px;
+ }
+ body[data-page=bay] #moonPing{font-size:12px;padding:4px 9px}
+ body[data-bay=walk] #toast{top:auto;bottom:calc(3px + env(safe-area-inset-bottom));font-size:13px;line-height:18px;padding:3px 14px}
+ body:has(#toast.show) .bayKeys{visibility:hidden}
+}
+@media(max-width:469px), (max-width:680px) and (min-height:526px){
+ body[data-bay=walk]:has(#moonPing:not([hidden])) #baySocial .respond{
+   max-width:calc(100vw - 2 * var(--gutter) - 132px);
+   overflow-wrap:anywhere;
+ }
+}
+/* Keep wave and prayer a single tap away, even in a short in-app browser. */
+@media(max-width:680px) and (max-height:740px){
+ #baySocial:not([hidden]){display:flex;align-items:center;gap:4px}
+ #baySocial .pair{gap:4px}
+ #baySocial button{padding-inline:7px}
+}
+@media(max-width:375px){
+ #baySocial button{padding-inline:6px;gap:3px}
+ #baySocial svg{width:15px;height:15px}
+ #baySocial .respond{font-size:12px;max-width:calc(100vw - 2 * var(--gutter) - 113px)}
+}
+@media(max-width:390px) and (max-height:740px){
+ #baySocial .pair svg{display:none}
+}
+@media(min-width:356px) and (max-width:375px) and (max-height:740px){
+ #baySocial button{padding-inline:5px}
+}
+@media(max-width:355px) and (max-height:740px){
+ #baySocial button{padding-inline:4px}
+ #baySocial button svg,#baySocial i{display:none}
+}
+@media(max-width:355px){
+ #bayCrew .prayer,#bayCrew .crewActions button{white-space:normal;line-height:1.35;padding-inline:6px}
+ #bayCrew .buddy{font-size:14px;gap:5px}
+ #bayCrew .buddy span{flex-shrink:0}
+}
+/* In a narrow webview a two-digit headcount plus four actions can reach
+   the map button. Keep the original tap sizes and put gestures below. */
+@media(max-width:319px){
+ #baySocial:not([hidden]){display:grid}
+ #baySocial .invite svg{display:none}
+ #bayCrew h2{padding-inline:29px}
+}
+@media(max-height:525px){
+ #bayCrew{padding-block:14px 10px}
+ #bayCrew .crewPortrait{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:6px}
+ #bayCrew .crewPortrait img{width:48px}
+ #bayCrew .prayer{margin-top:8px}
+ #bayCrew h2{padding-bottom:7px}
+ body[data-bay=walk] #toast{bottom:calc(var(--baySafe) + var(--bayStick) + 8px)}
+}
+@media(max-height:525px) and (min-width:470px){
+ #baySocial:not([hidden]){display:grid}
+ #baySocial:has(.respond) .pair{display:none}
+ #baySocial .respond{position:static;grid-column:1/-1;font-size:12px;padding-inline:6px;max-width:min(204px,35vw)}
+ body[data-bay=map] #baySocial .respond{position:fixed;max-width:min(175px,35vw)}
+}
+@media(max-height:525px) and (min-width:470px) and (max-width:560px){
+ #baySocial .invite svg{display:none}
+ #baySocial button{padding-inline:6px}
+}
+@media(max-height:310px) and (min-width:470px){
+ body[data-page=bay] #moonPing{left:calc(var(--gutter) + var(--bayStick) + 8px);bottom:var(--baySafe)}
+ body[data-bay=map] #baySocial .respond{max-width:28vw}
+}
 body:not([data-page=bay]) :is(#baySocial,#bayReconnect),#baySocial[hidden],#bayReconnect[hidden]{display:none}
 
 #bayInvite {
   --bi-gold: #ffe0a2;
+  --bi-top: max(10px, env(safe-area-inset-top,0px));
+  --bi-bottom: max(10px, env(safe-area-inset-bottom,0px));
+  --bi-left: max(9px, env(safe-area-inset-left,0px));
+  --bi-right: max(9px, env(safe-area-inset-right,0px));
+  --bi-width: calc(100vw - var(--bi-left) - var(--bi-right));
+  --bi-height: calc(100vh - var(--bi-top) - var(--bi-bottom));
+  --bi-extra: 0px;
   position: fixed;
-  inset: 0;
-  width: min(412px, 94vw);
+  inset: var(--bi-top) var(--bi-right) var(--bi-bottom) var(--bi-left);
+  width: min(412px, var(--bi-width));
   max-width: none;
   margin: auto;
   max-height: 95vh;
-  max-height: calc(100dvh - max(24px, env(safe-area-inset-top)) - max(12px, env(safe-area-inset-bottom)));
+  max-height: var(--bi-height);
+  box-sizing: border-box;
   padding: 10px clamp(14px,4vw,21px) 17px;
   border: 1px solid #ffe5be61;
   border-radius: 28px;
@@ -1159,9 +1330,15 @@ body:not([data-page=bay]) :is(#baySocial,#bayReconnect),#baySocial[hidden],#bayR
   overflow: auto;
   scrollbar-width: thin;
   overscroll-behavior: contain;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
+  -webkit-text-size-adjust: 100%;
 }
+@supports (height:100dvh) {
+  #bayInvite { --bi-height: calc(100dvh - var(--bi-top) - var(--bi-bottom)) }
+}
+#bayInvite[data-copy=manual] { --bi-extra: 105px }
 #bayInvite::backdrop { background: #05041bb0; backdrop-filter: blur(8px) }
+#bayInvite *, #bayInvite *::before, #bayInvite *::after { box-sizing: border-box }
 #bayInvite [hidden] { display: none !important }
 #bayInvite .bi-head { display: flex; align-items: center; gap: 8px; margin: 0 -6px 8px 0; color: var(--bi-gold) }
 #bayInvite .bi-head > svg { width: 31px; height: 31px }
@@ -1186,11 +1363,11 @@ body:not([data-page=bay]) :is(#baySocial,#bayReconnect),#baySocial[hidden],#bayR
 #bayInvite button svg, #bayInvite a svg { width: 18px; height: 18px }
 #bayInvite #bayInviteClose { margin-left: auto; flex: 0 0 44px; background: none; border-color: transparent; border-radius: 50% }
 #bayInvite #bayInviteClose svg { width: 28px; height: 28px }
+#bayInvite .bi-picture, #bayInvite .bi-tools, #bayInvite .bi-head { min-width: 0 }
 #bayInvite .bi-art {
   display: grid;
   place-items: center;
-  width: min(100%, max(210px, 80vh - 223px));
-  width: min(100%, max(210px, 80dvh - 223px));
+  width: min(100%, max(106px, (var(--bi-height) - 310px - var(--bi-extra)) * .8));
   aspect-ratio: 4/5;
   margin: auto;
   background: #19153c;
@@ -1198,8 +1375,10 @@ body:not([data-page=bay]) :is(#baySocial,#bayReconnect),#baySocial[hidden],#bayR
   box-shadow: 0 6px 20px #0605223d, 0 0 0 1px #d7d1ff44;
   color: var(--bi-gold);
 }
-#bayInvitePoster { width: 100%; height: auto; display: block; border-radius: inherit; pointer-events: auto; user-select: auto; -webkit-user-select: auto; -webkit-touch-callout: default; touch-action: auto }
-#bayInviteStatus { font-size: 14px; margin: 13px 0; text-wrap: pretty; color: #efeaff }
+#bayInvite .bi-hold { margin: 7px auto 11px; font-size: 12px; color: #cfc7ed }
+#bayInvitePoster { width: 100%; min-width: 0; height: auto; display: block; border-radius: inherit; pointer-events: auto; user-select: text; -webkit-user-select: text; -webkit-touch-callout: default; touch-action: auto }
+#bayInviteStatus { font-size: 14px; margin: 9px 0 12px; text-wrap: balance; color: #efeaff }
+#bayInvite[data-copy=done] #bayInviteStatus { color: #acffe5 }
 #bayInviteLink {
   user-select: text;
   -webkit-user-select: text;
@@ -1217,19 +1396,40 @@ body:not([data-page=bay]) :is(#baySocial,#bayReconnect),#baySocial[hidden],#bayR
   font-size: 16px;
   letter-spacing: 0;
   overflow-wrap: anywhere;
+  word-break: break-all;
+  text-align: left;
 }
-#bayInvite .bi-actions { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 7px; font-size: clamp(13px,3.7vw,15px) }
-#bayInvite #bayInviteCopy { font-weight: 600; background: linear-gradient(125deg,#fff4cf,#ffd188); color: #2b1d41 }
+#bayInvite .bi-actions { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); gap: 8px; font-size: clamp(13px,3.7vw,15px) }
+#bayInvite #bayInviteCopy {
+  width: 100%; min-height: 50px; gap: 8px; border-radius: 18px; font-size: 17px; font-weight: 650;
+  background: linear-gradient(125deg,#fff4cf,#ffd188); color: #2b1d41;
+  box-shadow: 0 4px 16px #ffcf761e,inset 0 1px 0 #ffffff6b;
+}
+#bayInvite #bayInviteCopy svg { width: 21px; height: 21px }
 #bayInvite [aria-disabled] { opacity: .5; pointer-events: none }
 #bayInvite :focus-visible { outline: 2px solid var(--bi-gold); outline-offset: 1px }
 #bayInviteAccess { color: #c3bfdf; margin-top: 13px; font-size: 12px; text-wrap: balance }
-@media (max-width: 359px) {
-  #bayInvite .bi-actions svg { display: none }
+@media (max-width: 359px), (max-height: 420px) {
+  #bayInvite { padding: 5px 12px 10px; border-radius: 20px }
+  #bayInvite .bi-head { margin-bottom: 3px }
+  #bayInvite .bi-head > svg, #bayInvite .bi-actions svg { display: none }
+  #bayInvite #bayInviteCopy { font-size: 15px; min-height: 44px }
+  #bayInviteStatus { font-size: 13px; margin: 7px 0 9px }
+  #bayInviteAccess { margin-top: 8px }
+  #bayInvite .bi-hold { margin-block: 4px 7px }
 }
-@media (max-height: 550px) and (min-width: 620px) {
-  #bayInvite[open] { display: grid; grid-template-columns: minmax(190px, 44vh) 1fr; align-items: center; width: min(95vw, 690px); column-gap: 18px; padding-block: 14px }
-  #bayInvite .bi-art { grid-column: 1; grid-row: 1/7; width: 100% }
+@media (max-height: 550px) and (min-width: 480px) {
+  #bayInvite[open] {
+    display: grid;
+    grid-template-columns: min(39%, max(116px, (var(--bi-height) - 80px) * .8)) minmax(0,1fr);
+    width: min(var(--bi-width), 660px);
+    column-gap: 15px;
+  }
+  #bayInvite .bi-picture { grid-column: 1; grid-row: 1/3; align-self: center }
+  #bayInvite .bi-head { align-self: end }
+  #bayInvite .bi-tools { align-self: start }
+  #bayInvite .bi-art { width: 100% }
+  #bayInvite .bi-hold { margin-bottom: 0 }
+  #bayInvite h2 { font-size: 16px }
   #bayInvite .bi-actions { font-size: 13px }
 }
-#bayInvite:lang(en) .bi-actions, #bayInvite:lang(ja) .bi-actions { font-size: 13px }
-#bayInvite:lang(ja) .bi-actions svg { display: none }
