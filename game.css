@@ -1065,3 +1065,130 @@ dialog:has(>.bayDirectory) h2{flex:none;padding:0 34px 4px 0;text-align:left;let
  .bdRoute{overflow:visible;min-height:auto}
  .bdFilters{margin:7px 0}
 }
+
+#baySocial,#bayCrew{font-family:var(--sans);color:#f9f7ff;letter-spacing:.02em}
+#baySocial{position:fixed;top:calc(var(--bayTop) + 132px);left:var(--gutter);z-index:3;pointer-events:none}
+#baySocial:not([hidden]){display:grid;grid-template-columns:auto auto;gap:7px}
+#baySocial button,#bayCrew .prayer,#bayCrew .crewActions button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:39px;border:1px solid #b4b3fa66;border-radius:27px;padding:7px 13px;background:linear-gradient(120deg,#282446ee,#141331e0);pointer-events:auto;font-weight:600;font-size:14px;box-shadow:0 4px 14px #0b082733;white-space:nowrap}
+#baySocial .pair{grid-column:1/-1;display:flex;gap:6px}
+#baySocial svg,#bayCrew .prayer svg{width:18px;height:18px}
+#baySocial i{width:7px;height:7px;background:#ffd886;border-radius:50%}
+#baySocial[data-status=ready] i{background:#8fffe2;box-shadow:0 0 9px #53ffe2}
+#baySocial .count{color:#bfffea}
+#baySocial .gold,#bayCrew .crewActions .gold,#bayCrew .prayer,#baySocial .respond{background:linear-gradient(110deg,#fff3cc,#ffcd85);border-color:#fff3cb;color:#3e281a}
+#baySocial .respond{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--baySafe) + 135px);min-height:44px;box-shadow:0 0 24px #ffcd8566;max-width:96vw}
+#baySocial .respond:disabled{color:white;background:#181538eb;opacity:1}
+#bayCrew{margin:auto;width:min(410px,92vw);padding:26px 20px 18px;text-align:center;background:radial-gradient(ellipse at 28% 0,#454079,#1e1c40 60%,#141333);border:1px solid #f4ddff66}
+#bayCrew h2{font-size:20px;color:#fff1c6;padding-bottom:12px}
+#bayCrew p{font-size:13px;line-height:1.55;margin:12px auto;color:#d9d5ee}
+#bayCrew .buddy{width:100%;display:flex;align-items:center;gap:11px;border-radius:18px;padding:5px 12px;margin-bottom:5px;background:#eeeaff0a;font-size:15px}
+#bayCrew .buddy span{margin-left:auto;font-size:12px;color:#ffe0ae}
+#bayCrew .buddy img{width:44px;height:44px;border-radius:50%;background:#9c93f624;object-fit:contain}
+#bayCrew .crewPortrait{display:grid;place-items:center;gap:5px;margin-bottom:18px}
+#bayCrew .crewPortrait img{width:130px;filter:drop-shadow(0 0 24px #a994ff84)}
+#bayCrew .crewActions{display:flex;gap:8px;flex-wrap:wrap}
+#bayCrew .crewActions button{flex:1 1 40%;min-height:44px}
+#bayCrew .prayer{width:100%;margin-top:12px;min-height:46px}
+#bayCrew .plain{margin-top:14px;font-size:14px;color:#ddd6ff}
+@media(max-width:680px),(max-height:620px){
+ #baySocial{top:calc(var(--bayTop) + 101px);gap:5px}
+ #baySocial button{padding:6px 10px;font-size:12px;min-height:36px}
+ #baySocial .respond{bottom:calc(var(--baySafe) + 111px);font-size:13px}
+}
+@media(max-height:480px){#baySocial .pair{display:none}#baySocial .respond{bottom:calc(var(--baySafe) + 61px)}}
+body:not([data-page=bay]) #baySocial,#baySocial[hidden]{display:none}
+
+#bayInvite {
+  --bi-gold: #ffe0a2;
+  position: fixed;
+  inset: 0;
+  width: min(412px, 94vw);
+  max-width: none;
+  margin: auto;
+  max-height: 95vh;
+  max-height: calc(100dvh - max(24px, env(safe-area-inset-top)) - max(12px, env(safe-area-inset-bottom)));
+  padding: 10px clamp(14px,4vw,21px) 17px;
+  border: 1px solid #ffe5be61;
+  border-radius: 28px;
+  background: radial-gradient(ellipse at 23% 0%, #59518a73, transparent 55%), linear-gradient(155deg,#272344,#131327);
+  color: #fff7e7;
+  box-shadow: 0 20px 80px #03051980, inset 0 1px #ffffff29;
+  font: 500 15px/1.44 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  text-align: center;
+  overflow: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+#bayInvite::backdrop { background: #05041bb0; backdrop-filter: blur(8px) }
+#bayInvite [hidden] { display: none !important }
+#bayInvite .bi-head { display: flex; align-items: center; gap: 8px; margin: 0 -6px 8px 0; color: var(--bi-gold) }
+#bayInvite .bi-head > svg { width: 31px; height: 31px }
+#bayInvite h2 { margin: 0; padding: 0; color: #fff7df; font-weight: 600; line-height: 1.3; font-family: inherit; font-size: clamp(16px,4.8vw,20px); text-align: left; text-indent: 0; letter-spacing: 0 }
+#bayInvite button, #bayInvite a {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+  min-height: 44px;
+  padding: 5px;
+  border: 1px solid #c2bef23d;
+  border-radius: 17px;
+  cursor: pointer;
+  font: inherit;
+  color: #fff7e7;
+  background: #d8d3ff12;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+#bayInvite button svg, #bayInvite a svg { width: 18px; height: 18px }
+#bayInvite #bayInviteClose { margin-left: auto; flex: 0 0 44px; background: none; border-color: transparent; border-radius: 50% }
+#bayInvite #bayInviteClose svg { width: 28px; height: 28px }
+#bayInvite .bi-art {
+  display: grid;
+  place-items: center;
+  width: min(100%, max(210px, 80vh - 223px));
+  width: min(100%, max(210px, 80dvh - 223px));
+  aspect-ratio: 4/5;
+  margin: auto;
+  background: #19153c;
+  border-radius: 17px;
+  box-shadow: 0 6px 20px #0605223d, 0 0 0 1px #d7d1ff44;
+  color: var(--bi-gold);
+}
+#bayInvitePoster { width: 100%; height: auto; display: block; border-radius: inherit; pointer-events: auto; user-select: auto; -webkit-user-select: auto; -webkit-touch-callout: default; touch-action: auto }
+#bayInviteStatus { font-size: 14px; margin: 13px 0; text-wrap: pretty; color: #efeaff }
+#bayInviteLink {
+  user-select: text;
+  -webkit-user-select: text;
+  -webkit-touch-callout: default;
+  resize: none;
+  width: 100%;
+  margin: 0 0 9px;
+  padding: 8px 10px;
+  border: 1px solid #ffe8c080;
+  border-radius: 12px;
+  background: #0c0a24;
+  color: #fff;
+  line-height: 1.4;
+  font-family: inherit;
+  font-size: 16px;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+#bayInvite .bi-actions { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 7px; font-size: clamp(13px,3.7vw,15px) }
+#bayInvite #bayInviteCopy { font-weight: 600; background: linear-gradient(125deg,#fff4cf,#ffd188); color: #2b1d41 }
+#bayInvite [aria-disabled] { opacity: .5; pointer-events: none }
+#bayInvite :focus-visible { outline: 2px solid var(--bi-gold); outline-offset: 1px }
+#bayInviteAccess { color: #c3bfdf; margin-top: 13px; font-size: 12px; text-wrap: balance }
+@media (max-width: 359px) {
+  #bayInvite .bi-actions svg { display: none }
+}
+@media (max-height: 550px) and (min-width: 620px) {
+  #bayInvite[open] { display: grid; grid-template-columns: minmax(190px, 44vh) 1fr; align-items: center; width: min(95vw, 690px); column-gap: 18px; padding-block: 14px }
+  #bayInvite .bi-art { grid-column: 1; grid-row: 1/7; width: 100% }
+  #bayInvite .bi-actions { font-size: 13px }
+}
+#bayInvite:lang(en) .bi-actions, #bayInvite:lang(ja) .bi-actions { font-size: 13px }
+#bayInvite:lang(ja) .bi-actions svg { display: none }

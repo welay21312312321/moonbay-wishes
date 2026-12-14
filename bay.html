@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b1434">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="./game.css"/>
+<link rel="stylesheet" href="./game.css?v=8"/>
 <link rel="preload" as="font" type="font/ttf" href="./art/title.ttf" crossorigin/>
 </head>
 <body>
@@ -31,5 +31,5 @@
  let trip;try{trip=JSON.parse(localStorage.getItem('wx7-trip'))}catch{}
  if(!trip||!Number.isInteger(trip.id)||trip.id<0||trip.id>99||!/^(solo|[a-f0-9]{10})$/.test(trip.slot))trip={slot:'solo',id:5,owned:[5]};
  window.wishTrip={...trip,back(){if(location.protocol==='file:'){location.hash='';location.reload()}else location.replace('./')}};
-})();</script><script defer src="./game.js"></script>
+})();</script><script defer src="./game.js?v=8"></script>
 </body></html>

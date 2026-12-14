@@ -101,3 +101,11 @@ small{font-size:.83rem;color:#ccc7e3}
 @media(max-width:640px){:lang(en) .routes small,:lang(ja) .routes small{display:none}}
 dialog #feedback{color:var(--gold);font-size:.95rem}
 dialog #feedback:empty{display:none}
+.bayEntry{display:flex;gap:14px;align-items:center;text-align:left;margin-bottom:8px}
+.bayEntry img{width:27%;aspect-ratio:1;object-fit:contain;background:radial-gradient(closest-side,#938fff6b,transparent)}
+.bayEntry p{font-size:.92rem;margin:0;line-height:1.6}
+.bayEntry strong{font-size:1.18rem}
+.bayEntry~.line{background:#ffffff09;border:1px solid #ffffff25;margin:4px auto}
+.bayEntry~small{display:block;margin-top:12px;color:#d4cfe5;line-height:1.55}
+.inside .bayEntry~.stat{font-size:.8rem;margin-bottom:0}
+.tryWalk{display:inline-flex;margin:0 0 3px 5px;vertical-align:2px;padding:4px 8px;font-size:.74rem;color:#c6fff4;border:1px solid #bafff24d;line-height:1.35;border-radius:14px;background:#4da1971c}
