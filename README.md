@@ -22,10 +22,18 @@
 
 Meet a random companion from 100 spirits in a 3D seaside town. Tap to walk, drag to turn or use WASD. Explore ten shops solo, or choose **Play online** and open a room. Share its link privately. Your friend can join without a code, wave to you and light a lantern together. Return to the home screen and tap your spirit to make a wish.
 
+### 日本語で遊ぶ
+
+ホーム右上で日本語を選び、「ひとりで遊ぶ」で街へ。夢占い、おみくじ、今日の運勢を試すと、お守りと明日の問いが記録に残ります。友達と遊ぶときは、部屋を作って招待リンクを送りましょう。
+
+### 繁體中文
+
+在首頁右上角選擇繁體中文。進入月牙灣，找夜巡解夢、到小店求籤，或替今天選一件想做的小事。打開心跡簿，重讀主靈留給你的話。
+
 ### 语言和存档 · Languages & saves
 
-- 首页右上角可以切换简体中文、繁體中文、English、日本語。街区引导和好友互动支持这四种语言，部分故事和记录仍为中文。
-- Choose a language at the top of the home screen. Some stories and records remain in Chinese.
+- 首页右上角可以切换简体中文、繁體中文、English、日本語。街区引导和好友互动支持这四种语言，街区解梦、求签、每日运势和相关心迹簿现可切换语言重读。部分旧故事仍为中文。
+- Choose a language at the top of the home screen. Revisit dreams, fortunes and daily activities in your journal. Some legacy stories remain in Chinese.
 - Use a WebGL 2 browser. Progress is saved in this browser, separately for each site. Clearing site data can erase it. The online mode shares your temporary player name, spirit, movement and gestures with others. Anyone with a room link can enter.
 - 进度跟随浏览器和站点。联机时同房玩家可以看见临时昵称、主灵和动作。持有房间链接的人都能加入，请只分享给同行的朋友。
 

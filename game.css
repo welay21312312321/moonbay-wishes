@@ -1183,6 +1183,14 @@ dialog:has(>.bayDirectory) h2{flex:none;padding:0 34px 4px 0;text-align:left;let
  .bdFilters{margin:7px 0}
 }
 
+@media(max-width:520px){
+ .bdFoot .pill{padding-inline:5px;white-space:nowrap;flex:1 1 auto;min-width:0;font-size:13px;letter-spacing:0}
+ .bdFoot{gap:6px}
+}
+@media(max-width:390px){
+ .bdFoot .pill svg{display:none}
+}
+
 #baySocial,#bayCrew,#bayReconnect{font-family:var(--sans);color:#f9f7ff;letter-spacing:.02em}
 #baySocial,#bayReconnect{position:fixed;top:var(--baySocialTop);left:var(--gutter);z-index:3}
 #baySocial{pointer-events:none}
