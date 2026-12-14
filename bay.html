@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>问心 · 与你的主灵相遇</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1434">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./game.css"/>
+<link rel="preload" as="font" type="font/ttf" href="./art/title.ttf" crossorigin/>
+</head>
+<body>
+<canvas id="world" aria-label="问心世界，拖动环视，轻触水面发出琴音"></canvas>
+<div id="shade"></div>
+<header>
+<div class="mark"><span id="sigil"></span><h1>问心</h1></div>
+<div class="tools">
+<button type="button" id="audio" class="round" aria-label="开启音乐"></button>
+<button type="button" id="book" class="round" aria-label="心迹簿" title="心迹簿"></button>
+<button type="button" id="settings" class="round" aria-label="设置" title="设置"></button>
+</div>
+</header>
+<main id="bottom" aria-live="polite" aria-atomic="true"></main>
+<div id="fly"></div>
+<button type="button" id="moonPing" data-act="moon" hidden></button>
+<div id="flash"></div>
+<dialog aria-labelledby="dialogTitle" id="dialog"></dialog>
+<div id="toast" role="status"></div>
+<div id="veil"><div class="loading-name">问心</div><span>正在唤醒你的主灵</span><i></i></div>
+<script>(()=>{
+ let trip;try{trip=JSON.parse(localStorage.getItem('wx7-trip'))}catch{}
+ if(!trip||!Number.isInteger(trip.id)||trip.id<0||trip.id>99||!/^(solo|[a-f0-9]{10})$/.test(trip.slot))trip={slot:'solo',id:5,owned:[5]};
+ window.wishTrip={...trip,back(){if(location.protocol==='file:'){location.hash='';location.reload()}else location.replace('./')}};
+})();</script><script defer src="./game.js"></script>
+</body></html>
